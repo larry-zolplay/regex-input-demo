@@ -3,11 +3,11 @@ import { Link, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 /**
- * Demo: URL Input Field with Tailwind + URL() check + dynamic padding fix
+ * Demo: URL Input Field with Tailwind + URL() check + dynamic padding fix + label
  * -------------------------------------------------
+ * - Label above input, left-aligned: "Zound FM: Your podcasts, reimagined."
  * - Uses URL() constructor with auto-scheme to detect domain-only input like "abc.com".
  * - Dynamic right padding ensures placeholder/text never overlaps the action button.
- * - Fixed width container so the input box is wide enough (matches demo design).
  */
 
 function looksLikeUrl(input) {
@@ -53,14 +53,16 @@ export default function UrlInputDemo() {
         border: "border-green-200",
         focus: "focus:ring-green-200",
         icon: "text-green-500",
-        button: "bg-green-100 border-green-200 text-green-700 hover:bg-green-200",
+        button:
+          "bg-green-100 border-green-200 text-green-700 hover:bg-green-200",
         bg: "bg-green-50",
       }
     : {
         border: "border-yellow-300",
         focus: "focus:ring-yellow-300",
         icon: "text-slate-400",
-        button: "bg-yellow-100 border-yellow-300 text-amber-700 hover:bg-yellow-200",
+        button:
+          "bg-yellow-100 border-yellow-300 text-amber-700 hover:bg-yellow-200",
         bg: "bg-yellow-50",
       };
 
@@ -68,8 +70,15 @@ export default function UrlInputDemo() {
 
   return (
     <div className="min-h-dvh flex items-center justify-center bg-slate-50">
-      {/* Fixed width container for demo */}
-      <div className="w-[500px] p-8">
+      {/* Fixed width container */}
+      <div className="w-[500px] p-8 space-y-2">
+        {/* Label above input */}
+        <label className="block text-sm font-medium text-slate-600">
+          Zound FM:{" "}
+          <span className="font-normal">Your podcasts, reimagined.</span>
+        </label>
+
+        {/* Input field wrapper */}
         <div className={`relative group ${transitionClasses}`}>
           <span
             className={`absolute inset-y-0 left-4 flex items-center ${transitionClasses} ${colorSet.icon}`}
@@ -118,3 +127,4 @@ export default function UrlInputDemo() {
     </div>
   );
 }
+
